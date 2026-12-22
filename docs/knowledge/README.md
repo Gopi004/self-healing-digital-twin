@@ -13,6 +13,7 @@ Condensed Markdown versions of the project documents so agents read short notes 
 | `sdd.md` | `SDD new.pdf` (Oct 2026) | Authoritative SDD; `SDD.pdf` is 0 bytes |
 | `phase1-report.md` | `Network_Intrusion_Report_Intro_Updated.pdf` (47 pages, 22 Dec 2026) | Numbered FR-1..FR-5, NFR targets including provisional <1 s, scoring formulation, validation plan; earlier `Network_Intrusion_Report_Final.pdf` (48 pp) exists |
 | `survey.md` | `report_final (9) (1).pdf` (6 pp, 22 Dec 2026, authoritative IEEE paper), `IEEE_Paper_Digital_Twin (5).pdf`, `Literature_Survey_Updated.pdf`, `abstract.pdf` | Twelve-work survey table, four research gaps, literature basis for design |
+| `dataset.md` | `data/dataset_summary.json` + cleaned parquet splits | CICIDS2017 citation, 76-feature schema, splits, label counts, encoding fix and held-out guard |
 
 ## Image-only references (not condensed)
 
