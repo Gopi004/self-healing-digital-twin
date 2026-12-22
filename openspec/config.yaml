@@ -1,0 +1,51 @@
+schema: spec-driven
+
+# Durable constraints that guide every OpenSpec artifact.
+# Full rules live in AGENTS.md and docs/knowledge/.
+context: |
+  Project: AI-Driven Self-Healing Digital Twin for Autonomous Network Intrusion
+  Response (B.Tech CSE Phase II capstone, team of 3). Proof of concept only:
+  no production deployment, no real enterprise network, no cloud dependency,
+  attack volumes scaled to the emulated network.
+
+  Non-negotiable constraints:
+  - ML is used only for detection. Response selection is simulation plus a fixed,
+    deterministic, explainable scoring function S = -(w_c*C + w_d*D) with default
+    w_c = 10, w_d = 3; no reinforcement learning or learned policy.
+  - The digital twin is isolated from production. A test action on the twin MUST
+    NOT affect production, verified by an isolation test.
+  - Sync between production and twin is at flow level, triggered at detection,
+    with a fidelity check before candidate testing.
+  - A reversible, auto-expiring provisional rate-limit is applied immediately at
+    detection; the twin-validated optimal action supersedes it. Low-confidence
+    detections and sync failures keep only the provisional action and flag for
+    manual review.
+  - Attack tools (hping3, Hydra, Nmap) and iptables/tc/OVS rules run only inside
+    Mininet namespaces / the emulated switch, never on host interfaces or the LAN.
+  - CICIDS2017 CSVs are never committed. Held-out test set is never used for
+    tuning; report per-class precision, recall, F1 and confusion matrix.
+  - Build the thin vertical slice first: one DoS attack -> detection -> block-IP.
+
+  Section 11 decisions are settled by the resolve-open-decisions change (see
+  docs/knowledge/open-decisions.md and config/project.yaml); future decisions
+  must be settled in a short OpenSpec change proposal before implementation,
+  never inside code.
+
+rules:
+  proposal:
+    - Keep proposals under 600 words and state the scope boundaries explicitly.
+    - Reference the relevant capability in AGENTS.md rather than inventing a new one.
+    - List any open decisions the change resolves and their rationale.
+  specs:
+    - Turn each MUST item of docs/knowledge/feature-catalogue.md into a requirement
+      with at least one testable scenario.
+    - Use SHALL for requirements and MUST/SHOULD/COULD priority tags where useful.
+    - Include error-handling and fallback scenarios for safety-critical behaviour.
+  design:
+    - Document deterministic scoring, flow-level sync and twin isolation explicitly.
+    - Record the rationale for any open decision settled by the change.
+  tasks:
+    - Break tasks into chunks of at most 2 hours.
+    - For each task list the exact files the implementing agent may edit.
+    - Include verification steps (pytest -m "not mininet", and sudo Mininet tests
+      locally where applicable).

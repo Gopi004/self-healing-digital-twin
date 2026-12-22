@@ -1,0 +1,41 @@
+# Shared configuration for resolved project decisions.
+# Source of truth: openspec/changes/resolve-open-decisions/specs/
+# and docs/knowledge/open-decisions.md. Keep weights and thresholds here,
+# never hard-coded in application code.
+
+# Scoring (response-scoring)
+w_c: 10                       # containment weight in S = -(w_c * C + w_d * D)
+w_d: 3                        # disruption weight
+tie_break: most_reversible_cheapest
+
+# Detection (detection)
+classifier: random_forest
+class_weights: true
+heavy_tuning: false
+confidence_theta: 0.70        # below theta: provisional only + human review
+feature_extraction: scapy_dpkt_tcpdump
+flow_window_s: 5
+
+# Digital twin (digital-twin)
+twin_form: second_mininet_instance
+rmse_threshold: 0.02          # flow-statistics RMSE gate (< 2%)
+snapshot_between_candidates: true
+topology_node_min: 8
+topology_node_max: 15
+
+# Response and enforcement (decision-application)
+provisional_action: rate_limit
+provisional_latency_s: 1      # detection to provisional rule
+twin_test_latency_s: 5        # total budget for all candidates
+end_to_end_latency_s: 8       # detection to optimal rule on production
+candidates: [isolate_node, block_source_ip, rate_limit]
+sdn_control: ovs_ofctl
+
+# Attacks (attack-generation)
+demo_attacks: [syn_flood, ssh_brute_force, port_scan]
+target_scope: topology_subnet_only
+
+# Dashboard (dashboard-api)
+dashboard_transport: polling
+dashboard_refresh_s: 2        # <= 2 s
+dashboard_endpoints: ["/detect", "/twin_state"]
